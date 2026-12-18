@@ -246,7 +246,7 @@
       '<aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">' +
       '  <div class="sidebar-header">' +
       '    <a href="index.html" class="brand-link">' +
-      '      <img src="assets/logo.svg" alt="Enerlytics Logo" class="brand-logo" />' +
+      '      <img src="./logo.svg" alt="Enerlytics Logo" class="brand-logo" />' +
       '      <div class="brand-text">' +
       '        <span class="brand-name">Enerlytics</span>' +
       '        <span class="brand-tagline">Understand Energy. Optimize Savings.</span>' +
