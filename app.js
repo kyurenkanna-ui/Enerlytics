@@ -127,7 +127,7 @@
       '<div class="modal-dialog" role="dialog" aria-modal="true">' +
       '  <div class="modal-header">' +
       '    <div class="flex-center">' +
-      '      <img src="assets/logo.svg" alt="Enerlytics" width="32" height="32" />' +
+      '      <img src="./logo.svg" alt="Enerlytics" width="32" height="32" />' +
       '      <div>' +
       '        <h3>Welcome to Enerlytics</h3>' +
       '        <p class="text-muted" style="font-size:0.78rem;">Understand Energy. Optimize Savings.</p>' +
