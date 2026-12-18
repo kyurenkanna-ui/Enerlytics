@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Insights | Enerlytics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-shell">
+    <main class="page-content" id="page-content">
+      <!-- PowerPrint Abnormal Consumption Detection -->
+      <section class="card mb-3">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">PowerPrint – Abnormal Consumption Detection</h2>
+            <p class="card-subtitle" id="powerprint-subtitle">Compares current consumption against previous period, historical average, and your normal baseline.</p>
+          </div>
+          <a href="settings.html" class="btn btn-sm btn-secondary">Configure Threshold &amp; Baseline</a>
+        </div>
+        <div class="insight-list" id="anomaly-alerts-list"></div>
+      </section>
+
+      <!-- Standby Consumption Estimation & Quick Editor -->
+      <section class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Standby Consumption Estimator</h2>
+              <p class="card-subtitle">Phantom load from idle appliances left powered at the wall</p>
+            </div>
+            <span class="badge badge-estimated">Standby Analysis</span>
+          </div>
+          <div class="overview-list mb-2" id="standby-summary-box"></div>
+          <p class="form-hint">Adjust standby wattage or standby hours per day below to see immediate impact without leaving this page.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Appliance Standby Settings</h2>
+              <p class="card-subtitle">Update standby watts &amp; idle hours for any registered appliance</p>
+            </div>
+          </div>
+          <div class="table-responsive" id="standby-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Appliance</th>
+                  <th class="text-right">Standby W</th>
+                  <th class="text-right">Idle Hrs/Day</th>
+                  <th class="text-right">Monthly kWh</th>
+                  <th class="text-right">Save</th>
+                </tr>
+              </thead>
+              <tbody id="standby-table-body"></tbody>
+            </table>
+          </div>
+          <div class="empty-state hidden" id="standby-empty-state">
+            <p>Register appliances first to analyze or configure standby consumption.</p>
+            <a href="appliances.html" class="btn btn-primary btn-sm">Add Appliances</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personalized Smart Recommendations -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Personalized Energy-Saving Recommendations</h2>
+            <p class="card-subtitle">Generated mathematically from your registered appliances, standby entries, and configured tariff slabs</p>
+          </div>
+          <span class="badge badge-estimated" id="total-recs-badge">0 Recommendations</span>
+        </div>
+        <div class="insight-list" id="recommendations-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tariffs.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/recommendations.js"></script>
+</body>
+</html>

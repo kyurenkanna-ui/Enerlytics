@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Energy Analytics | Enerlytics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="alert alert-info mb-2">
+        <i data-lucide="info" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+        <div>
+          <strong>Actual vs Estimated Distinction:</strong> Appliance estimates may differ from actual meter readings due to changing daily usage, standby loads, appliance efficiency, ambient weather, and estimation assumptions. Appliance estimates are never presented as measured meter readings.
+        </div>
+      </div>
+
+      <!-- Meter Reading Input & Actual vs Estimated Summary -->
+      <section class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Log Actual Meter Reading</h2>
+              <p class="card-subtitle">Actual Consumption = Current Reading − Previous Reading</p>
+            </div>
+            <span class="badge badge-actual">Manual Meter Entry</span>
+          </div>
+          <form id="meter-reading-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="mr-label">Period Label *</label>
+                <input class="form-control" type="text" id="mr-label" placeholder="e.g., Jan–Feb 2027" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mr-period">Billing Period *</label>
+                <select class="form-control" id="mr-period">
+                  <option value="bimonthly">Bi-Monthly (2 Months)</option>
+                  <option value="monthly">Monthly (1 Month)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mr-prev-date">Previous Reading Date *</label>
+                <input class="form-control" type="date" id="mr-prev-date" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mr-curr-date">Current Reading Date *</label>
+                <input class="form-control" type="date" id="mr-curr-date" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mr-prev-val">Previous Reading (kWh) *</label>
+                <input class="form-control" type="number" id="mr-prev-val" min="0" step="0.1" placeholder="e.g., 15810" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mr-curr-val">Current Reading (kWh) *</label>
+                <input class="form-control" type="number" id="mr-curr-val" min="0" step="0.1" placeholder="e.g., 16790" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="mr-notes">Notes (Optional)</label>
+                <input class="form-control" type="text" id="mr-notes" placeholder="e.g., Summer AC usage or tariff check" />
+              </div>
+            </div>
+            <div class="form-error mt-1 hidden" id="mr-form-error"></div>
+            <div class="flex-between mt-2">
+              <span class="mono text-muted" id="mr-live-diff" style="font-size:0.82rem;">Actual units: 0.00 kWh</span>
+              <button type="submit" class="btn btn-primary">Save Meter Reading</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Actual vs Estimated Comparison</h2>
+              <p class="card-subtitle">Latest meter reading compared with registered appliance estimate</p>
+            </div>
+            <span class="badge badge-user">Comparison</span>
+          </div>
+          <div class="overview-list" id="actual-vs-est-summary"></div>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <section class="card mb-3">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div>
+            <h2 class="card-title">Analytics Filters</h2>
+            <p class="card-subtitle">Filter charts and tables by date range, billing period, category, or appliance</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" id="analytics-reset-filters">Reset Filters</button>
+        </div>
+        <div class="form-grid-3" style="grid-template-columns: repeat(5, minmax(0, 1fr));">
+          <div class="form-group">
+            <label class="form-label" for="flt-start-date">From Date</label>
+            <input class="form-control" type="date" id="flt-start-date" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="flt-end-date">To Date</label>
+            <input class="form-control" type="date" id="flt-end-date" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="flt-billing-period">Billing Period</label>
+            <select class="form-control" id="flt-billing-period">
+              <option value="all">All Periods</option>
+              <option value="monthly">Monthly</option>
+              <option value="bimonthly">Bi-Monthly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="flt-category">Category</label>
+            <select class="form-control" id="flt-category">
+              <option value="all">All Categories</option>
+              <option value="Cooling and Heating">Cooling and Heating</option>
+              <option value="Kitchen Appliances">Kitchen Appliances</option>
+              <option value="Lighting">Lighting</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Washing and Cleaning">Washing and Cleaning</option>
+              <option value="Computing and Electronics">Computing and Electronics</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="flt-appliance">Appliance</label>
+            <select class="form-control" id="flt-appliance">
+              <option value="all">All Appliances</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Grid (Daily, Weekly, Monthly, Bi-monthly, Appliance-wise, Actual vs Estimated, Historical Bills, Trend) -->
+      <section class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Daily Consumption Profile</h2>
+              <p class="card-subtitle">Estimated daily kWh across a 7-day cycle <span class="badge badge-estimated">Estimated</span></p>
+            </div>
+          </div>
+          <div class="chart-container-sm"><canvas id="chart-daily"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Weekly Consumption Breakdown</h2>
+              <p class="card-subtitle">4-week estimated distribution <span class="badge badge-estimated">Estimated</span></p>
+            </div>
+          </div>
+          <div class="chart-container-sm"><canvas id="chart-weekly"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Monthly Consumption Trend</h2>
+              <p class="card-subtitle">Monthly-normalized meter history vs appliance estimate</p>
+            </div>
+          </div>
+          <div class="chart-container-sm"><canvas id="chart-monthly"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Bi-Monthly Consumption Trend</h2>
+              <p class="card-subtitle">Bi-monthly meter periods vs appliance estimate</p>
+            </div>
+          </div>
+          <div class="chart-container-sm"><canvas id="chart-bimonthly"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Appliance-Wise Consumption</h2>
+              <p class="card-subtitle">Estimated monthly kWh by registered appliance</p>
+            </div>
+          </div>
+          <div class="chart-container-sm"><canvas id="chart-appliance-bar"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Actual vs Estimated Consumption</h2>
+              <p class="card-subtitle">Recorded meter consumption alongside appliance estimates</p>
+            </div>
+          </div>
+          <div class="chart-container-sm"><canvas id="chart-actual-vs-est"></canvas></div>
+        </div>
+      </section>
+
+      <section class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Historical Bill Comparison</h2>
+              <p class="card-subtitle">Estimated bills (₹) across recorded meter periods using active tariff</p>
+            </div>
+          </div>
+          <div class="chart-container-sm"><canvas id="chart-historical-bills"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Consumption Trend Analysis</h2>
+              <p class="card-subtitle">Period-over-period delta &amp; historical baseline metrics</p>
+            </div>
+          </div>
+          <div class="overview-list" id="trend-analysis-box"></div>
+        </div>
+      </section>
+
+      <!-- Saved Meter Readings Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Recorded Meter Readings History</h2>
+            <p class="card-subtitle">Manage saved readings and inspect period-by-period variance</p>
+          </div>
+        </div>
+        <div class="table-responsive" id="meter-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Dates</th>
+                <th class="text-right">Previous</th>
+                <th class="text-right">Current</th>
+                <th class="text-right">Actual kWh</th>
+                <th class="text-right">Estimated kWh</th>
+                <th class="text-right">Variance</th>
+                <th class="text-right">Est. Bill</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="meter-table-body"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="meter-empty-state">
+          <div class="empty-state-icon"><i data-lucide="gauge"></i></div>
+          <h3>No meter readings recorded yet</h3>
+          <p>Log your previous and current electricity meter readings above to compare real consumption against appliance estimates.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tariffs.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

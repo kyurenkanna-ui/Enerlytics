@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill Calculator | Enerlytics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="alert alert-warning mb-2">
+        <i data-lucide="alert-circle" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+        <div>
+          <strong>Configurable Tariff Estimates:</strong> Estimated bill based on configured tariff values. Actual electricity bills may vary according to the applicable official tariff order and additional charges. All rates can be customized in <a href="settings.html">Settings</a>.
+        </div>
+      </div>
+
+      <section class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Connection &amp; Consumption Input</h2>
+              <p class="card-subtitle">Step 1: Select Domestic or Commercial connection &amp; tariff category</p>
+            </div>
+            <span class="badge badge-user">Tariff Inputs</span>
+          </div>
+
+          <form id="bill-calc-form" novalidate>
+            <div class="form-group mb-2">
+              <label class="form-label">Connection Type *</label>
+              <div class="segmented-control" id="conn-type-switcher" style="width:fit-content;">
+                <button type="button" class="segmented-btn active" data-conn="domestic">Domestic Connection</button>
+                <button type="button" class="segmented-btn" data-conn="commercial">Commercial Connection</button>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="form-label" for="bill-category">Tariff Category *</label>
+                <select class="form-control" id="bill-category"></select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bill-units">
+                  Consumption Units (kWh) *
+                  <span class="tooltip-trigger" data-tooltip="1 Unit = 1 kWh. Enter bi-monthly units for Domestic LT-IA, or units matching your selected billing duration.">?</span>
+                </label>
+                <input class="form-control" type="number" id="bill-units" min="0" step="0.1" value="540" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bill-duration">Billing Duration</label>
+                <select class="form-control" id="bill-duration">
+                  <option value="2">Bi-Monthly (2 Months)</option>
+                  <option value="1">Monthly (1 Month)</option>
+                </select>
+              </div>
+
+              <div class="form-group hidden" id="group-contracted-kw">
+                <label class="form-label" for="bill-load-kw">Contracted Load (kW)</label>
+                <input class="form-control" type="number" id="bill-load-kw" min="0" step="0.5" value="10" />
+              </div>
+
+              <div class="form-group hidden" id="group-demand-kva">
+                <label class="form-label" for="bill-demand-kva">Contracted Demand (kVA)</label>
+                <input class="form-control" type="number" id="bill-demand-kva" min="0" step="1" value="50" />
+              </div>
+
+              <div class="form-group full-width hidden" id="group-slab-method">
+                <label class="form-label" for="bill-slab-method">
+                  Domestic Slab Calculation Method
+                  <span class="tooltip-trigger" data-tooltip="Gross brackets keep 1–200 free and bill 201–400 at the 101–400 rate. Net chargeable deducts 200 free units first, then applies slab widths to remaining units.">?</span>
+                </label>
+                <select class="form-control" id="bill-slab-method">
+                  <option value="gross">Gross Consumption Brackets (1–200 Free, 201–400 @ Slab 1, ...)</option>
+                  <option value="net">Net Chargeable Units Brackets (Deduct 200 Free First, Then Progressive Slabs)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-error mt-1 hidden" id="bill-form-error"></div>
+
+            <div class="flex-between mt-2" style="flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="fill-from-appliances-btn">
+                Use Registered Appliances Total
+              </button>
+              <div class="flex-center">
+                <a href="settings.html" class="btn btn-outline btn-sm">Edit Tariff Rates</a>
+                <button type="submit" class="btn btn-primary">Calculate Bill</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="alert alert-info mt-2" id="tariff-rule-note"></div>
+        </div>
+
+        <div class="card">
+          <div class="bill-summary-total mb-2">
+            <div>
+              <p style="font-size:0.82rem;opacity:0.9;" id="bill-out-cat-label">Domestic – LT-IA (Bi-Monthly)</p>
+              <h2 style="font-size:1.1rem;margin-top:2px;">Estimated Total Bill</h2>
+            </div>
+            <div class="bill-total-amount mono" id="bill-out-total">₹0.00</div>
+          </div>
+
+          <div class="overview-list" id="bill-output-summary"></div>
+
+          <div class="mt-2">
+            <h3 style="font-size:0.92rem;margin-bottom:8px;">Slab &amp; Charge Breakdown</h3>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Slab / Component</th>
+                    <th class="text-right">Units</th>
+                    <th class="text-right">Rate</th>
+                    <th class="text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="bill-slab-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="form-hint mt-2" id="bill-disclaimer"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tariffs.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/bill-calculator.js"></script>
+</body>
+</html>

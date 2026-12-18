@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | Enerlytics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-shell">
+    <main class="page-content" id="page-content">
+      <!-- General & PowerPrint Settings -->
+      <section class="card mb-3">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">General, Baseline &amp; Appearance</h2>
+            <p class="card-subtitle">Configure your profile, PowerPrint anomaly threshold, and theme</p>
+          </div>
+          <span class="badge badge-user">Preferences</span>
+        </div>
+
+        <form id="general-settings-form">
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="set-profile-name">Profile / Facility Name</label>
+              <input class="form-control" type="text" id="set-profile-name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-threshold">Anomaly Alert Threshold (%)</label>
+              <input class="form-control" type="number" id="set-threshold" min="1" max="200" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-baseline">Normal Monthly Baseline (kWh)</label>
+              <input class="form-control" type="number" id="set-baseline" min="0" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-cycle-day">Billing Cycle Start Day (1–28)</label>
+              <input class="form-control" type="number" id="set-cycle-day" min="1" max="28" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="set-theme-select">Color Theme</label>
+              <select class="form-control" id="set-theme-select">
+                <option value="light">Light Theme</option>
+                <option value="dark">Dark Theme</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex-between mt-2">
+            <span class="form-hint">Changing the theme never resets or alters your saved appliances or readings.</span>
+            <button type="submit" class="btn btn-primary">Save Preferences</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Configurable Tamil Nadu Tariff Settings -->
+      <section class="card mb-3">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Tamil Nadu Tariff Configuration (Editable)</h2>
+            <p class="card-subtitle">Default values are approximate configurable estimates. Customize every rate to match your bill order.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" id="reset-tariffs-btn">Reset Tariff Defaults</button>
+        </div>
+
+        <form id="tariff-settings-form">
+          <div class="form-grid-3 mb-2">
+            <div class="form-group">
+              <label class="form-label" for="tar-active-cat">Default Active Tariff Category</label>
+              <select class="form-control" id="tar-active-cat">
+                <option value="LT-IA">LT-IA – Domestic (Bi-Monthly)</option>
+                <option value="LT-V">LT-V – Shops, Offices &amp; Clinics</option>
+                <option value="HT-III">HT-III – Malls, Hotels &amp; Hospitals</option>
+                <option value="LT-IIIB">LT-IIIB – Small &amp; Medium Factories</option>
+                <option value="HT-I">HT-I – HT Factories &amp; IT Services</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-load-kw">Default Contracted Load (kW)</label>
+              <input class="form-control" type="number" id="tar-load-kw" min="0" step="0.5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-demand-kva">Default Contracted Demand (kVA)</label>
+              <input class="form-control" type="number" id="tar-demand-kva" min="0" step="1" />
+            </div>
+          </div>
+
+          <h3 style="font-size:0.95rem;margin:14px 0 8px;">A. Domestic – LT-IA (Bi-Monthly, 200 Units Always Free)</h3>
+          <div class="form-grid-3 mb-2">
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-free">Free Units Allowance</label>
+              <input class="form-control" type="number" id="tar-lt1a-free" min="0" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-method">Slab Calculation Method</label>
+              <select class="form-control" id="tar-lt1a-method">
+                <option value="gross">Gross Consumption Brackets</option>
+                <option value="net">Net Chargeable Units Brackets</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-fixed">Fixed Charge / Bi-Monthly Period (₹)</label>
+              <input class="form-control" type="number" id="tar-lt1a-fixed" min="0" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-s1">101–400 Units Slab (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt1a-s1" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-s2">401–500 Units Slab (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt1a-s2" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-s3">501–600 Units Slab (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt1a-s3" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-s4">601–800 Units Slab (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt1a-s4" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-s5">801–1000 Units Slab (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt1a-s5" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt1a-s6">Above 1000 Units Slab (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt1a-s6" min="0" step="0.05" />
+            </div>
+          </div>
+
+          <h3 style="font-size:0.95rem;margin:14px 0 8px;">B. Commercial Categories (Zero Free Units)</h3>
+          <div class="form-grid-3 mb-2">
+            <div class="form-group">
+              <label class="form-label" for="tar-lt5-r1">LT-V ≤100 Units (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt5-r1" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt5-r2">LT-V &gt;100 Units (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt5-r2" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt5-f1">LT-V Fixed ≤50 kW (₹/kW/mo)</label>
+              <input class="form-control" type="number" id="tar-lt5-f1" min="0" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-ht3-rate">HT-III Energy Rate (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-ht3-rate" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-ht3-dem">HT-III Demand (₹/kVA/mo)</label>
+              <input class="form-control" type="number" id="tar-ht3-dem" min="0" step="1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-lt3b-rate">LT-IIIB Energy Rate (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-lt3b-rate" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-ht1-rate">HT-I Energy Rate (₹/unit)</label>
+              <input class="form-control" type="number" id="tar-ht1-rate" min="0" step="0.05" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tar-ht1-dem">HT-I Demand (₹/kVA/mo)</label>
+              <input class="form-control" type="number" id="tar-ht1-dem" min="0" step="1" />
+            </div>
+          </div>
+
+          <div class="flex-between mt-2">
+            <span class="form-hint">Saved tariff changes apply across Dashboard, Bill Calculator, Simulator, and Reports.</span>
+            <button type="submit" class="btn btn-primary">Save Tariff Configuration</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Data Management, Backup & Privacy -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Data Management, Backup &amp; Privacy</h2>
+            <p class="card-subtitle">Manage browser LocalStorage data, JSON backups, and sample demo data</p>
+          </div>
+        </div>
+
+        <div class="alert alert-info mb-2">
+          <i data-lucide="shield-check" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+          <div>
+            <strong>LocalStorage Disclosure:</strong> All data is stored locally in your web browser using LocalStorage, not in secure cloud storage. Clearing browser site data will erase unsaved records unless you export a JSON backup below.
+          </div>
+        </div>
+
+        <div class="flex-between" style="flex-wrap:wrap;gap:12px;">
+          <div class="flex-center" style="flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="load-sample-btn">Load Sample Demo Data</button>
+            <button type="button" class="btn btn-secondary" id="clear-sample-btn">Clear Sample / Start Fresh</button>
+            <button type="button" class="btn btn-primary" id="export-json-btn">Export JSON Backup</button>
+            <label class="btn btn-outline" for="import-json-input" style="cursor:pointer;">
+              Restore JSON Backup
+              <input type="file" id="import-json-input" accept="application/json,.json" class="hidden" />
+            </label>
+          </div>
+          <button type="button" class="btn btn-danger" id="reset-all-btn">Reset All Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tariffs.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

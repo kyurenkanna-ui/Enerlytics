@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What-If Simulator | Enerlytics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="empty-state hidden" id="sim-empty-state">
+        <div class="empty-state-icon"><i data-lucide="sliders-horizontal"></i></div>
+        <h3>No Registered Appliances to Simulate</h3>
+        <p>Register at least one appliance first so you can simulate usage changes and see exact monthly and annual savings.</p>
+        <a href="appliances.html" class="btn btn-primary">Add Your First Appliance</a>
+      </div>
+
+      <div id="sim-workspace">
+        <section class="grid-2-equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Scenario Controls</h2>
+                <p class="card-subtitle">Changes preview instantly without altering your saved appliance unless you click Apply.</p>
+              </div>
+              <span class="badge badge-demo">Interactive Sandbox</span>
+            </div>
+
+            <div class="form-group mb-2">
+              <label class="form-label" for="sim-appliance-select">Select Registered Appliance</label>
+              <select class="form-control" id="sim-appliance-select"></select>
+            </div>
+
+            <div class="overview-list mb-2" id="sim-original-specs"></div>
+
+            <div class="form-group mb-2">
+              <div class="flex-between">
+                <label class="form-label" for="sim-hours-range">Proposed Daily Operating Hours</label>
+                <span class="mono" style="font-weight:700;" id="sim-hours-val">0 h/day</span>
+              </div>
+              <input type="range" id="sim-hours-range" min="0" max="24" step="0.25" />
+            </div>
+
+            <div class="form-group mb-2">
+              <div class="flex-between">
+                <label class="form-label" for="sim-days-range">Proposed Operating Days / Month</label>
+                <span class="mono" style="font-weight:700;" id="sim-days-val">30 days</span>
+              </div>
+              <input type="range" id="sim-days-range" min="0" max="31" step="1" />
+            </div>
+
+            <div class="form-group mb-2">
+              <div class="flex-between">
+                <label class="form-label" for="sim-qty-input">Proposed Quantity</label>
+                <input type="number" class="form-control" id="sim-qty-input" min="0" max="500" step="1" style="width:100px;" />
+              </div>
+            </div>
+
+            <div class="flex-between mt-2">
+              <button type="button" class="btn btn-secondary" id="sim-reset-inputs-btn">Reset to Original</button>
+              <button type="button" class="btn btn-primary" id="sim-apply-btn">Save Proposed Changes to Appliance</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Projected Savings Comparison</h2>
+                <p class="card-subtitle">Calculated using your active Tamil Nadu tariff configuration</p>
+              </div>
+              <span class="badge badge-estimated">Live Result</span>
+            </div>
+
+            <div class="kpi-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px;" id="sim-result-kpis"></div>
+
+            <div class="chart-container-sm">
+              <canvas id="sim-comparison-chart"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tariffs.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/simulator.js"></script>
+</body>
+</html>

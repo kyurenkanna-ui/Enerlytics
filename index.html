@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | Enerlytics – Smart Electricity Intelligence Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-shell">
+    <main class="page-content" id="page-content">
+      <div class="alert alert-info mb-2" id="data-legend-banner">
+        <i data-lucide="info" style="width:18px;height:18px;flex-shrink:0;margin-top:2px;"></i>
+        <div>
+          <strong>Transparent Data Sources:</strong> Enerlytics separates
+          <span class="badge badge-user">User-Entered</span>
+          <span class="badge badge-estimated">Calculated Estimate</span>
+          <span class="badge badge-actual">Actual Meter Reading</span> and
+          <span class="badge badge-demo">Demo Simulation</span>. No invented live hardware readings are shown.
+        </div>
+      </div>
+
+      <section class="kpi-grid" id="dashboard-kpis"></section>
+
+      <section class="dashboard-grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Consumption Overview</h2>
+              <p class="card-subtitle" id="consumption-chart-note">Calculated from your registered appliances and meter readings.</p>
+            </div>
+            <div class="segmented-control" id="timeframe-switcher" role="group" aria-label="Timeframe switcher">
+              <button type="button" class="segmented-btn" data-tf="daily">Daily</button>
+              <button type="button" class="segmented-btn" data-tf="weekly">Weekly</button>
+              <button type="button" class="segmented-btn active" data-tf="monthly">Monthly</button>
+              <button type="button" class="segmented-btn" data-tf="bimonthly">Bi-Monthly</button>
+            </div>
+          </div>
+          <div class="chart-container" id="consumption-chart-wrap">
+            <canvas id="dashboard-consumption-chart"></canvas>
+          </div>
+          <div class="empty-state hidden" id="consumption-chart-empty">
+            <div class="empty-state-icon"><i data-lucide="line-chart"></i></div>
+            <h3>No consumption data yet</h3>
+            <p>Register your appliances or enter meter readings to view daily, weekly, monthly, and bi-monthly energy charts.</p>
+            <a href="appliances.html" class="btn btn-primary btn-sm">Add First Appliance</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Appliance Distribution</h2>
+              <p class="card-subtitle">Estimated monthly kWh share <span class="badge badge-estimated">Calculated Estimate</span></p>
+            </div>
+          </div>
+          <div class="chart-container" id="doughnut-chart-wrap">
+            <canvas id="dashboard-doughnut-chart"></canvas>
+          </div>
+          <div class="empty-state hidden" id="doughnut-chart-empty">
+            <div class="empty-state-icon"><i data-lucide="pie-chart"></i></div>
+            <h3>No appliances registered</h3>
+            <p>Add appliances to visualize how each device contributes to your total electricity usage.</p>
+            <a href="appliances.html" class="btn btn-primary btn-sm">Register Appliances</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid-2-equal">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Energy Usage Overview</h2>
+              <p class="card-subtitle">Key highlights from your current profile and billing cycle</p>
+            </div>
+            <a href="analytics.html" class="btn btn-sm btn-secondary">Full Analytics</a>
+          </div>
+          <div class="overview-list" id="energy-usage-overview"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Simulated Live Energy Activity</h2>
+              <p class="card-subtitle">Optional software-only demonstration panel</p>
+            </div>
+            <div class="flex-center">
+              <button type="button" class="btn btn-sm btn-primary" id="sim-start-btn">Start</button>
+              <button type="button" class="btn btn-sm btn-secondary" id="sim-pause-btn" disabled>Pause</button>
+              <button type="button" class="btn btn-sm btn-outline" id="sim-reset-btn">Reset</button>
+            </div>
+          </div>
+          <div class="demo-sim-banner">
+            <span>DEMO SIMULATION – NOT CONNECTED TO REAL APPLIANCES</span>
+            <span class="mono" id="sim-live-kw">0.00 kW (Simulated)</span>
+          </div>
+          <div class="sim-device-grid" id="sim-device-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tariffs.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

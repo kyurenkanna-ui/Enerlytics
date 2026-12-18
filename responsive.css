@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Enerlytics – Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px !important;
+  }
+
+  body.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+  }
+
+  body.mobile-sidebar-open .sidebar-overlay {
+    display: block;
+  }
+
+  body.sidebar-collapsed .brand-text,
+  body.sidebar-collapsed .nav-label,
+  body.sidebar-collapsed .sidebar-section-title,
+  body.sidebar-collapsed .sidebar-footer-card {
+    display: block;
+  }
+
+  body.sidebar-collapsed .nav-item {
+    justify-content: flex-start;
+    padding: 10px 12px;
+  }
+
+  .main-wrapper,
+  body.sidebar-collapsed .main-wrapper {
+    margin-left: 0;
+  }
+
+  .grid-2-equal,
+  .grid-3-equal,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .topbar {
+    padding: 0 14px;
+    height: 62px;
+  }
+
+  .page-content {
+    padding: 16px 14px;
+  }
+
+  .kpi-grid,
+  .form-grid,
+  .preview-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .page-subtitle {
+    display: none;
+  }
+
+  .chart-container {
+    height: 240px;
+  }
+
+  .chart-container-sm {
+    height: 220px;
+  }
+
+  .topbar-actions .btn-label {
+    display: none;
+  }
+}

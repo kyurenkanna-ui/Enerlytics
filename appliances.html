@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Appliances | Enerlytics</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-shell">
+    <main class="page-content" id="page-content">
+      <section class="card mb-3">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" id="appliance-form-title">Register New Appliance</h2>
+            <p class="card-subtitle">Formula: Monthly kWh = (Watts × Daily Hours × Operating Days × Quantity) / 1000</p>
+          </div>
+          <div class="flex-center">
+            <select id="quick-preset-select" class="form-control" style="width:auto;min-width:210px;" aria-label="Quick-fill common appliance preset">
+              <option value="">Quick-fill common appliance...</option>
+              <option value="ac">Air Conditioner (1500 W, 6h/day)</option>
+              <option value="fridge">Refrigerator (160 W, 12h/day)</option>
+              <option value="fan">Ceiling Fan (75 W, 10h/day)</option>
+              <option value="led">LED Bulb (9 W, 5h/day)</option>
+              <option value="tv">Television (110 W, 4h/day)</option>
+              <option value="wm">Washing Machine (500 W, 1h/day)</option>
+              <option value="laptop">Laptop (65 W, 8h/day)</option>
+              <option value="desktop">Desktop Computer (250 W, 6h/day)</option>
+              <option value="geyser">Water Heater (2000 W, 0.75h/day)</option>
+              <option value="microwave">Microwave Oven (1200 W, 0.5h/day)</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="appliance-form" novalidate>
+          <input type="hidden" id="app-edit-id" value="" />
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label class="form-label" for="app-name">Appliance Name *</label>
+              <input class="form-control" type="text" id="app-name" placeholder="e.g., Split Air Conditioner" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-brand">Brand</label>
+              <input class="form-control" type="text" id="app-brand" placeholder="e.g., Daikin, LG, Philips" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-model">Model Number</label>
+              <input class="form-control" type="text" id="app-model" placeholder="e.g., FTKF50UV" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="app-category">Category *</label>
+              <select class="form-control" id="app-category" required>
+                <option value="Cooling and Heating">Cooling and Heating</option>
+                <option value="Kitchen Appliances">Kitchen Appliances</option>
+                <option value="Lighting">Lighting</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Washing and Cleaning">Washing and Cleaning</option>
+                <option value="Computing and Electronics">Computing and Electronics</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-watts">
+                Rated Power (Watts) *
+                <span class="tooltip-trigger" data-tooltip="Check the appliance nameplate or BEE label for Wattage (W). 1 kW = 1000 Watts.">?</span>
+              </label>
+              <input class="form-control" type="number" id="app-watts" min="1" max="50000" step="1" placeholder="e.g., 1500" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-qty">Quantity *</label>
+              <input class="form-control" type="number" id="app-qty" min="1" max="500" step="1" value="1" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="app-hours">Daily Operating Hours *</label>
+              <input class="form-control" type="number" id="app-hours" min="0" max="24" step="0.25" placeholder="e.g., 6" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-days">Operating Days / Month *</label>
+              <input class="form-control" type="number" id="app-days" min="1" max="31" step="1" value="30" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="app-standby-watts">
+                Standby Power (Watts)
+                <span class="tooltip-trigger" data-tooltip="Optional phantom power drawn while plugged in and idle (typically 2–10 W for TVs, ACs, chargers).">?</span>
+              </label>
+              <input class="form-control" type="number" id="app-standby-watts" min="0" max="500" step="0.5" value="0" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="app-standby-hours">Standby Hours / Day</label>
+              <input class="form-control" type="number" id="app-standby-hours" min="0" max="24" step="0.5" value="0" />
+            </div>
+            <div class="form-group full-width" style="grid-column: span 2;">
+              <label class="form-label" for="app-notes">Usage Notes (Optional)</label>
+              <input class="form-control" type="text" id="app-notes" placeholder="e.g., Bedroom inverter mode at 24°C" />
+            </div>
+          </div>
+
+          <div class="live-preview-box mt-2">
+            <div class="flex-between">
+              <strong style="font-size:0.85rem;">Immediate Consumption Preview</strong>
+              <span class="badge badge-estimated">Live Calculation</span>
+            </div>
+            <div class="preview-metrics">
+              <div class="preview-metric-item">
+                <div class="preview-metric-label">Daily Consumption</div>
+                <div class="preview-metric-val mono" id="prev-daily">0.00 kWh</div>
+              </div>
+              <div class="preview-metric-item">
+                <div class="preview-metric-label">Monthly Consumption</div>
+                <div class="preview-metric-val mono" id="prev-monthly">0.00 kWh</div>
+              </div>
+              <div class="preview-metric-item">
+                <div class="preview-metric-label">Bi-Monthly Consumption</div>
+                <div class="preview-metric-val mono" id="prev-bimonthly">0.00 kWh</div>
+              </div>
+              <div class="preview-metric-item">
+                <div class="preview-metric-label">Est. Monthly Cost</div>
+                <div class="preview-metric-val mono" id="prev-cost">₹0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-error mt-1 hidden" id="appliance-form-error"></div>
+
+          <div class="flex-between mt-2">
+            <span class="form-hint">Editing or deleting appliances automatically updates all dashboard and bill estimates.</span>
+            <div class="flex-center">
+              <button type="button" class="btn btn-secondary hidden" id="app-cancel-edit-btn">Cancel Edit</button>
+              <button type="submit" class="btn btn-primary" id="app-submit-btn">Save Appliance</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Registered Appliances (<span id="appliance-total-count">0</span>)</h2>
+            <p class="card-subtitle" id="appliance-totals-summary">Total estimated monthly consumption: 0.00 kWh</p>
+          </div>
+          <div class="flex-center" style="flex-wrap:wrap;">
+            <input type="search" id="appliance-search" class="form-control" style="width:200px;" placeholder="Search name or brand..." aria-label="Search appliances" />
+            <select id="appliance-filter-category" class="form-control" style="width:190px;" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="Cooling and Heating">Cooling and Heating</option>
+              <option value="Kitchen Appliances">Kitchen Appliances</option>
+              <option value="Lighting">Lighting</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Washing and Cleaning">Washing and Cleaning</option>
+              <option value="Computing and Electronics">Computing and Electronics</option>
+              <option value="Other">Other</option>
+            </select>
+            <select id="appliance-sort" class="form-control" style="width:170px;" aria-label="Sort appliances">
+              <option value="kwh-desc">Highest kWh First</option>
+              <option value="kwh-asc">Lowest kWh First</option>
+              <option value="watts-desc">Highest Watts First</option>
+              <option value="name-asc">Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-responsive" id="appliance-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Appliance &amp; Model</th>
+                <th>Category</th>
+                <th class="text-right">Power × Qty</th>
+                <th class="text-right">Daily Usage</th>
+                <th class="text-right">Monthly kWh</th>
+                <th class="text-right">Bi-Monthly kWh</th>
+                <th class="text-right">Est. Monthly Cost</th>
+                <th class="text-right">Share</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="appliance-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state hidden" id="appliance-empty-state">
+          <div class="empty-state-icon"><i data-lucide="plug-zap"></i></div>
+          <h3>No appliances registered yet</h3>
+          <p>Use the form above or choose a quick-fill preset to calculate daily, monthly, and bi-monthly energy usage.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/lucide.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tariffs.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/appliances.js"></script>
+</body>
+</html>
